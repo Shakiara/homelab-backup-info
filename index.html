@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shakiara Home Lab Backup</title>
+  <meta name="description" content="How Shakiara Home Lab Backup uses Restic, Rclone and Google Drive for encrypted personal backups.">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="index.html">Shakiara <span>Home Lab</span></a><nav aria-label="Main"><a href="index.html" aria-current="page">Overview</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section class="hero">
+  <div>
+    <span class="tag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a8 6 0 0 1 16 0v2"/></svg> Personal use only</span>
+    <h1>Shakiara Home Lab <span>Backup</span></h1>
+    <p>A personal backup utility that encrypts home lab data locally with Restic before Rclone transfers it to Google Drive.</p>
+    <div class="actions"><a href="privacy.html">Privacy Policy <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="terms.html">Terms of Use <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  </div>
+  <svg class="art" viewBox="0 0 500 390" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="side">
+      <stop stop-color="#a79bf8"/><stop offset=".04" stop-color="#e2deff"/><stop offset=".48" stop-color="#b1a3ff"/><stop offset=".52" stop-color="#9177f6"/><stop offset=".94" stop-color="#7151eb"/><stop offset="1" stop-color="#a696ff"/>
+    </linearGradient>
+    <linearGradient id="top" x2=".9" y2="1">
+      <stop stop-color="#fff"/><stop offset=".5" stop-color="#e9e5ff"/><stop offset="1" stop-color="#bdb2ff"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".75" y2="1">
+      <stop stop-color="#9980ff"/><stop offset=".5" stop-color="#7452f7"/><stop offset="1" stop-color="#4420cd"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="13"/></filter>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#8369de" opacity=".32"/></pattern>
+    <g id="disk">
+      <path d="M124 173v28q0 7 12 13l100 49q14 7 28 0l100-49q12-6 12-13v-28" fill="url(#side)" stroke="#a097ff"/>
+      <path d="M136 161l99-48q15-8 30 0l99 48q24 12 0 24l-99 48q-15 8-30 0l-99-48q-24-12 0-24Z" fill="url(#top)" stroke="white" stroke-width="2"/>
+      <path d="M145 198l38 18" stroke="#7760db" stroke-width="5" stroke-linecap="round"/>
+      <g fill="white"><circle cx="328" cy="217" r="3"/><circle cx="339" cy="212" r="3"/><circle cx="350" cy="207" r="3"/></g>
+    </g>
+    <path id="shield" d="M250 42Q278 65 322 71V119Q321 181 250 213Q179 181 178 119V71Q222 65 250 42Z"/>
+  </defs>
+  <ellipse cx="250" cy="190" rx="246" ry="180" fill="url(#dots)"/>
+  <g fill="none" stroke="#ad9cf4" stroke-width="1.5">
+    <path d="M157 192L59 145v-35m92 159-62 31H36m331-36 60 30h37M342 191l91-45v-31M123 231H42m334-6h88" stroke-dasharray="5 5"/>
+    <g fill="white" stroke-width="3"><circle cx="59" cy="110" r="5"/><circle cx="36" cy="300" r="5"/><circle cx="464" cy="294" r="5"/><circle cx="433" cy="115" r="5"/><circle cx="42" cy="231" r="5"/><circle cx="464" cy="225" r="5"/></g>
+  </g>
+  <path d="M110 295l140-65 140 65-140 68Z" fill="#6842d8" opacity=".32" filter="url(#blur)"/>
+  <use href="#disk" y="80"/><use href="#disk" y="40"/><use href="#disk"/>
+  <ellipse cx="249" cy="184" rx="63" ry="14" fill="#7149da" opacity=".54" filter="url(#blur)"/>
+  <use href="#shield" x="7" y="3" fill="url(#side)" stroke="#a99aff" stroke-width="6" stroke-linejoin="round"/>
+  <use href="#shield" fill="url(#face)" stroke="#f6f4ff" stroke-width="4" stroke-linejoin="round"/>
+  <use href="#shield" transform="translate(30 15) scale(.88)" fill="none" stroke="#fff" opacity=".4"/>
+  <path d="M231 118V105a19 19 0 0 1 38 0v13" stroke="white" stroke-width="8" fill="none"/>
+  <rect x="219" y="113" width="62" height="46" rx="9" fill="white"/>
+  <path d="M250 134v9" stroke="#6341e8" stroke-width="6" stroke-linecap="round"/><circle cx="250" cy="132" r="6" fill="#6341e8"/>
+</svg>
+</section>
+<section aria-labelledby="how">
+  <h2 id="how">How backups work</h2>
+  <ol class="steps">
+    <li><div class="row"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span><span>01</span></div><h3>Local encryption</h3><p>Restic encrypts each snapshot on the home lab server before any backup data leaves it.</p></li>
+    <li><div class="row"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7h17l-4-4m4 4-4 4M21 17H4l4 4m-4-4 4-4"/></svg></span><span>02</span></div><h3>Encrypted transfer</h3><p>Rclone uses the Google Drive API to upload encrypted files and retrieve them for restores.</p></li>
+    <li><div class="row"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 19a5 5 0 1 1 .6-10A6 6 0 0 1 18 10a4.5 4.5 0 0 1 0 9Z"/></svg></span><span>03</span></div><h3>Cloud storage</h3><p>Google Drive stores the encrypted repository in the owner’s account. Restic decrypts restored files locally.</p></li>
+  </ol>
+</section>
+<section class="contact"><div><h2>Contact</h2><p>Shakiara Feliciano · Developer</p></div><a class="email" href="mailto:shakiara.homelab@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 5h20v14H2z M2 6l10 7 10-7"/></svg>shakiara.homelab@gmail.com</a></section>
+</main>
+<footer class="wrap"><small>© Shakiara Home Lab</small><nav aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav></footer>
+</body>
+</html>
